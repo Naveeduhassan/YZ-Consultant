@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { Footer } from '../components/layout/Footer';
-import { Navbar } from '../components/navigation/Navbar';
 import { AboutSection } from '../components/sections/AboutSection';
 import { ContactSection } from '../components/sections/ContactSection';
 import { DestinationsSection } from '../components/sections/DestinationsSection';
@@ -12,14 +10,14 @@ import { ProcessBookSection } from '../components/sections/ProcessBookSection';
 import { ServicesSection } from '../components/sections/ServicesSection';
 import { SuccessStoriesSection } from '../components/sections/SuccessStoriesSection';
 import { WhyChooseUsSection } from '../components/sections/WhyChooseUsSection';
-import { SunsetAtmosphere } from '../components/ui/SunsetAtmosphere';
 import { useReducedMotionPref } from '../hooks/useReducedMotionPref';
+import { useRouter } from '../lib/router';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HomePage() {
-  const [selectedDestination, setSelectedDestination] = useState('');
-  const mainRef = useRef<HTMLDivElement>(null);
+  const { preselectedDestination, setPreselectedDestination } = useRouter();
+  const homeRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotionPref();
 
   useEffect(() => {
@@ -55,7 +53,7 @@ export function HomePage() {
           },
         });
       });
-    }, mainRef);
+    }, homeRef);
 
     return () => {
       ctx.revert();
@@ -79,7 +77,7 @@ export function HomePage() {
   };
 
   const handleSelectDestinationForEnquiry = (country: string) => {
-    setSelectedDestination(country);
+    setPreselectedDestination(country);
     scrollToSection('contact');
     setTimeout(() => {
       document.getElementById('studentName')?.focus({ preventScroll: true });
@@ -87,46 +85,32 @@ export function HomePage() {
   };
 
   return (
-    <div ref={mainRef} className="relative min-h-screen bg-[#071A35] text-white">
-      {/* Sunset Scroll Ambient Temperature Shift */}
-      <SunsetAtmosphere />
+    <div ref={homeRef}>
+      <HeroSection
+        onExploreDestinations={() => scrollToSection('destinations')}
+        onBookConsultation={handleBookConsultation}
+      />
 
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#C6A15B] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#071A35]"
-      >
-        Skip to main content
-      </a>
+      <DestinationsSection
+        onSelectDestinationForEnquiry={handleSelectDestinationForEnquiry}
+      />
 
-      <Navbar onBookConsultation={handleBookConsultation} />
+      <ServicesSection />
 
-      <main id="main-content" className="relative z-10">
-        <HeroSection
-          onExploreDestinations={() => scrollToSection('destinations')}
-          onBookConsultation={handleBookConsultation}
-        />
+      <ProcessBookSection onStartJourney={handleBookConsultation} />
 
-        <DestinationsSection
-          onSelectDestinationForEnquiry={handleSelectDestinationForEnquiry}
-        />
+      <WhyChooseUsSection />
 
-        <ServicesSection />
+      <SuccessStoriesSection onStartJourney={handleBookConsultation} />
 
-        <ProcessBookSection onStartJourney={handleBookConsultation} />
+      <AboutSection />
 
-        <WhyChooseUsSection />
-
-        <SuccessStoriesSection onStartJourney={handleBookConsultation} />
-
-        <AboutSection />
-
-        <ContactSection
-          destination={selectedDestination}
-          onDestinationChange={setSelectedDestination}
-        />
-      </main>
-
-      <Footer />
+      <ContactSection
+        destination={preselectedDestination}
+        onDestinationChange={setPreselectedDestination}
+      />
     </div>
   );
 }
+
+export default HomePage;

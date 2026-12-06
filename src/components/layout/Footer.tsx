@@ -2,6 +2,7 @@ import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { navigationItems } from '../../data/navigation';
 import { services } from '../../data/services';
 import { siteConfig } from '../../data/siteConfig';
+import { useRouter, type AppRoute } from '../../lib/router';
 import { buildGeneralWhatsAppUrl } from '../../lib/whatsapp';
 import { BrandLogo } from '../ui/BrandLogo';
 
@@ -16,12 +17,12 @@ function FacebookMark({ className = '' }: { className?: string }) {
 }
 
 export function Footer() {
+  const { navigate } = useRouter();
   const publishedServices = services.filter((s) => s.published);
 
-  const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleRoute = (e: React.MouseEvent<HTMLAnchorElement>, to: AppRoute) => {
     e.preventDefault();
-    const id = href.replace('#', '');
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigate(to);
   };
 
   return (
@@ -30,7 +31,14 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <BrandLogo variant="on-dark" showTagline />
+            <a
+              href="/"
+              onClick={(e) => handleRoute(e, '/')}
+              aria-label="YZ Consultant — Home"
+              className="inline-block rounded-lg focus-visible:outline-2 focus-visible:outline-[#C6A15B]"
+            >
+              <BrandLogo variant="on-dark" showTagline />
+            </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A5B0C0]">
               {siteConfig.businessCategory} based in Timergara, Dir Lower, Khyber Pakhtunkhwa,
               Pakistan. Dedicated to honest, student-focused academic guidance.
@@ -73,14 +81,14 @@ export function Footer() {
           {/* Navigation Column */}
           <div className="lg:col-span-2">
             <h3 className="font-display text-xs font-semibold tracking-[0.2em] text-[#C6A15B] uppercase">
-              Navigation
+              Pages
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#D7DFEA]">
               {navigationItems.map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    onClick={(e) => handleAnchor(e, item.href)}
+                    onClick={(e) => handleRoute(e, item.route)}
                     className="transition-colors hover:text-[#C6A15B]"
                   >
                     {item.label}
@@ -99,8 +107,8 @@ export function Footer() {
               {publishedServices.map((service) => (
                 <li key={service.id}>
                   <a
-                    href="#services"
-                    onClick={(e) => handleAnchor(e, '#services')}
+                    href="/services"
+                    onClick={(e) => handleRoute(e, '/services')}
                     className="transition-colors hover:text-[#C6A15B]"
                   >
                     {service.title}
