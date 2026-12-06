@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ExternalLink,
@@ -41,6 +41,26 @@ export function ContactSection({ destination, onDestinationChange }: ContactSect
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [preparedWhatsAppUrl, setPreparedWhatsAppUrl] = useState<string | null>(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = mapContainerRef.current;
+    if (!el || shouldLoadMap) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -188,14 +208,20 @@ export function ContactSection({ destination, onDestinationChange }: ContactSect
                 </div>
               </div>
 
-              <div className="aspect-[16/9] w-full bg-[#ECE8DC]">
-                <iframe
-                  title="YZ Consultant Timergara Location Map"
-                  src={siteConfig.location.googleMapsEmbedUrl}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full border-0"
-                />
+              <div ref={mapContainerRef} className="aspect-[16/9] w-full bg-[#ECE8DC]">
+                {shouldLoadMap ? (
+                  <iframe
+                    title="YZ Consultant Timergara Location Map"
+                    src={siteConfig.location.googleMapsEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs font-medium text-[#435368]">
+                    Loading Timergara map preview…
+                  </div>
+                )}
               </div>
             </div>
           </div>

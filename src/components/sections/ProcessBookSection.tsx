@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { BookOpen, ChevronLeft, ChevronRight } from 'lucide-react';
 import { processSectionMeta, processSteps } from '../../data/processSteps';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
@@ -152,7 +152,7 @@ export function ProcessBookSection({ onStartJourney }: ProcessBookSectionProps) 
               />
 
               <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-                <motion.div
+                <m.div
                   key={currentStep.stepNumber}
                   custom={direction}
                   variants={pageVariants}
@@ -267,7 +267,7 @@ export function ProcessBookSection({ onStartJourney }: ProcessBookSectionProps) 
                       )}
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>

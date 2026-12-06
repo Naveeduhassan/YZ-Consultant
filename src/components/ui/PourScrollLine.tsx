@@ -1,5 +1,5 @@
 import { type RefObject } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { m, useScroll, useSpring } from 'framer-motion';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
 
 interface PourScrollLineProps {
@@ -32,7 +32,7 @@ export function PourScrollLine({ targetRef, className = '' }: PourScrollLineProp
       {prefersReduced ? (
         <div className="h-full w-full bg-gradient-to-b from-[#C6A15B] to-[#153E75]" />
       ) : (
-        <motion.div
+        <m.div
           style={{ scaleY: smoothProgress, transformOrigin: 'top' }}
           className="h-full w-full rounded-full bg-gradient-to-b from-[#C6A15B] via-[#D9BC82] to-[#153E75]"
         />

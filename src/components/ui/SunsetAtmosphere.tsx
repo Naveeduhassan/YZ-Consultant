@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
 
 /**
@@ -33,7 +33,7 @@ export function SunsetAtmosphere() {
   }
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{ opacity: warmGlowOpacity, backgroundColor: glowColor }}
       className="pointer-events-none fixed -top-48 right-[-15%] z-0 h-[32rem] w-[32rem] rounded-full blur-[140px]"

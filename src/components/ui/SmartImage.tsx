@@ -3,23 +3,29 @@ import { Globe2 } from 'lucide-react';
 
 interface SmartImageProps {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
   className?: string;
   imgClassName?: string;
   eager?: boolean;
+  fetchPriority?: 'high' | 'low' | 'auto';
   fallbackLabel?: string;
 }
 
 export function SmartImage({
   src,
+  srcSet,
+  sizes,
   alt,
   className = '',
   imgClassName = '',
   eager = false,
+  fetchPriority,
   fallbackLabel,
 }: SmartImageProps) {
   const [hasError, setHasError] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(eager);
 
   if (hasError) {
     return (
@@ -48,12 +54,15 @@ export function SmartImage({
     <div className={`relative overflow-hidden bg-[#0C2344] ${className}`}>
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding={eager ? 'sync' : 'async'}
+        fetchPriority={fetchPriority ?? (eager ? 'high' : 'auto')}
         onLoad={() => setLoaded(true)}
         onError={() => setHasError(true)}
-        className={`h-full w-full object-cover transition-opacity duration-500 ${
+        className={`h-full w-full object-cover transition-opacity duration-300 ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
       />

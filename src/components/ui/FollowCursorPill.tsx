@@ -1,4 +1,4 @@
-import { motion, useSpring, type MotionValue } from 'framer-motion';
+import { m, useSpring, type MotionValue } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useReducedMotionPref } from '../../hooks/useReducedMotionPref';
 
@@ -22,7 +22,7 @@ export function FollowCursorPill({ label, x, y }: FollowCursorPillProps) {
   }
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{
         x: smoothX,
@@ -36,6 +36,6 @@ export function FollowCursorPill({ label, x, y }: FollowCursorPillProps) {
     >
       <span>{label}</span>
       <ArrowRight className="h-3.5 w-3.5 text-[#C6A15B]" />
-    </motion.div>
+    </m.div>
   );
 }

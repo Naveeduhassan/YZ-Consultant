@@ -21,7 +21,13 @@ export function FlashlightCard({
   const prefersReduced = useReducedMotionPref();
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReduced || e.pointerType !== 'mouse') return;
+    if (
+      prefersReduced ||
+      e.pointerType !== 'mouse' ||
+      (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches)
+    ) {
+      return;
+    }
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
