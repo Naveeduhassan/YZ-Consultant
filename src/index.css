@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: var(--yz-navy);
+    color: var(--yz-white);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--yz-navy);
+    color: var(--yz-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--yz-gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* =========================================================
+   A. LIQUID GLASS (Multi-layered Optical Frosted Surfaces)
+   ========================================================= */
+@layer components {
+  .liquid-glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.06) 52%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 20px 50px rgba(3, 10, 24, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .liquid-glass-dark {
+    background: linear-gradient(
+      142deg,
+      rgba(21, 62, 117, 0.44) 0%,
+      rgba(9, 30, 60, 0.82) 55%,
+      rgba(7, 26, 53, 0.9) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(198, 161, 91, 0.3);
+    box-shadow:
+      0 24px 54px rgba(3, 10, 24, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(198, 161, 91, 0.1);
+  }
+
+  .liquid-glass-light {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(247, 245, 239, 0.78) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(7, 26, 53, 0.1);
+    box-shadow:
+      0 18px 42px rgba(7, 26, 53, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* =========================================================
+   D. FLASHLIGHT MODE (Zero-rerender CSS-variable spotlight)
+   ========================================================= */
+.flashlight-surface {
+  --mouse-x: -999px;
+  --mouse-y: -999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flashlight-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    background: radial-gradient(
+      340px circle at var(--mouse-x) var(--mouse-y),
+      rgba(198, 161, 91, 0.16),
+      transparent 70%
+    );
+    z-index: 1;
+  }
+
+  .flashlight-surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    background: radial-gradient(
+      260px circle at var(--mouse-x) var(--mouse-y),
+      rgba(217, 188, 130, 0.65),
+      transparent 65%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 2;
+  }
+
+  .flashlight-surface:hover::before,
+  .flashlight-surface:hover::after {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   E. BOOK FLIP 3D & PAPER GRAIN
+   ========================================================= */
+.book-perspective {
+  perspective: 1800px;
+}
+
+.book-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(7, 26, 53, 0.03) 1px, transparent 0),
+    linear-gradient(90deg, rgba(7, 26, 53, 0.05) 0%, transparent 6%, transparent 94%, rgba(7, 26, 53, 0.03) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* =========================================================
+   F. POND RIPPLE KEYFRAMES (Compositor transform + opacity)
+   ========================================================= */
+@keyframes pondRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-pond-ripple {
+  animation: pondRipple 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pond-ripple {
+    animation: none !important;
+  }
+  .flashlight-surface::before,
+  .flashlight-surface::after {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

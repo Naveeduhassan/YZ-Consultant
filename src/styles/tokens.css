@@ -1,0 +1,18 @@
+:root {
+  /* YZ Consultant Brand Tokens */
+  --yz-navy: #071A35;
+  --yz-navy-elevated: #0C2344;
+  --yz-royal: #153E75;
+  --yz-gold: #C6A15B;
+  --yz-gold-soft: #D9BC82;
+  --yz-white: #FFFFFF;
+  --yz-ivory: #F7F5EF;
+  --yz-ivory-deep: #ECE8DC;
+  --yz-muted: #A5B0C0;
+  --yz-slate: #435368;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-accent: 'Playfair Display', Georgia, serif;
+}
