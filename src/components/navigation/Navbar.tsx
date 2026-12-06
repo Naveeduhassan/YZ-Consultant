@@ -63,7 +63,7 @@ export function Navbar() {
       <div
         className={`pointer-events-auto flex w-full items-center justify-between gap-4 transition-all duration-500 ${
           scrolled
-            ? 'liquid-glass-dark max-w-6xl rounded-full px-4 py-2.5 shadow-[0_18px_45px_rgba(3,10,24,0.52)] sm:px-6'
+            ? 'max-w-6xl rounded-full border border-[#C6A15B]/35 bg-[#071A35]/95 px-4 py-2.5 shadow-[0_18px_45px_rgba(3,10,24,0.52),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl sm:px-6'
             : 'max-w-7xl rounded-2xl border border-transparent bg-transparent px-2 py-2.5 sm:px-4'
         }`}
       >
