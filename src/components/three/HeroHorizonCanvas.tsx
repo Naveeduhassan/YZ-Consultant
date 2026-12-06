@@ -101,14 +101,14 @@ export function HeroHorizonCanvas() {
     });
 
     const globeMesh = new Mesh(globeGeo, globeMat);
-    globeMesh.position.set(0.35, -4.25, -1.6);
+    globeMesh.position.set(1.15, -4.1, -1.5);
     scene.add(globeMesh);
 
     // 2. Champagne Gold Orbital Flight Trajectory Arc + Traveling Light Pulse
     const curve = new QuadraticBezierCurve3(
-      new Vector3(-4.2, -1.45, -0.6),
-      new Vector3(0.45, 1.85, 0.35),
-      new Vector3(4.3, -0.85, -0.9),
+      new Vector3(-3.8, -1.6, -0.7),
+      new Vector3(0.65, 2.05, 0.4),
+      new Vector3(4.5, 0.25, -0.8),
     );
     const tubeGeo = new TubeGeometry(curve, 64, 0.012, 8, false);
     const tubeMat = new MeshBasicMaterial({

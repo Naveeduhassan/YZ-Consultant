@@ -143,6 +143,17 @@ export function Footer() {
           <p>
             &copy; {CURRENT_YEAR} {siteConfig.companyName}. All rights reserved.
           </p>
+          <p>
+            Developed by{' '}
+            <a
+              href="https://naveed-ul-hassan-portfolio.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#C6A15B] underline decoration-[#C6A15B]/40 underline-offset-4 transition-colors hover:text-[#F6DFAB]"
+            >
+              NH TechLabs
+            </a>
+          </p>
           <p>{siteConfig.tagline}</p>
         </div>
       </div>
